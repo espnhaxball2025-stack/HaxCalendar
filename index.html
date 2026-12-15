@@ -4,33 +4,22 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HaxCalendar - Oficial</title>
-    <!-- Favicon corregido a un icono valido -->
     <link rel="icon" type="image/png" href="https://imgur.com/a/WTocpjn">
-    
-    <!-- Google Fonts: Outfit -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com/">
     <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
+
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- FontAwesome CDN confiable -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
                     colors: {
-                        haxgreen: {
-                            DEFAULT: '#00C853',
-                            dark: '#009624',
-                            light: '#5efc82'
-                        },
+                        haxgreen: { DEFAULT: '#00C853', dark: '#009624', light: '#5efc82' },
                         haxdark: '#050505',
                         haxcard: 'rgba(18, 18, 18, 0.6)',
                     },
@@ -49,68 +38,35 @@
             background-color: #050505;
             color: #ffffff;
             overflow-x: hidden;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 15% 50%, rgba(0, 200, 83, 0.05), transparent 25%),
                 radial-gradient(circle at 85% 30%, rgba(0, 200, 83, 0.05), transparent 25%);
         }
-
-        #starsCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
+        #starsCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
         .glass-panel {
             background: rgba(20, 20, 20, 0.6);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
-
-        .match-card {
-            transition: all 0.3s ease;
-        }
-        .match-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(0, 200, 83, 0.5);
-            box-shadow: 0 10px 30px rgba(0, 200, 83, 0.1);
-        }
-
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: rgba(255,255,255,0.05); 
-            border-radius: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: rgba(0, 200, 83, 0.5); 
-            border-radius: 4px;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-up {
-            animation: fadeUp 0.5s ease forwards;
-        }
+        .match-card { transition: all 0.3s ease; }
+        .match-card:hover { transform: translateY(-3px); border-color: rgba(0, 200, 83, 0.5); box-shadow: 0 10px 30px rgba(0, 200, 83, 0.1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 200, 83, 0.5); border-radius: 4px; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-up { animation: fadeUp 0.5s ease forwards; }
     </style>
 </head>
 <body class="antialiased relative">
 
     <canvas id="starsCanvas"></canvas>
 
-    <!-- MENÚ HAMBURGUESA Y DESPLEGABLE -->
+    <!-- MENÚ HAMBURGUESA -->
     <div class="fixed top-6 left-6 z-50">
         <button onclick="toggleMenu()" class="w-14 h-14 glass-panel rounded-xl flex items-center justify-center cursor-pointer hover:border-haxgreen hover:text-haxgreen transition-all shadow-glass text-white group">
             <i class="fa-solid fa-bars text-2xl group-hover:scale-110 transition-transform"></i>
         </button>
-        <!-- Dropdown -->
         <div id="dropdown-menu" class="absolute top-16 left-0 mt-2 w-56 bg-black/90 border border-white/10 rounded-xl p-2 hidden flex-col gap-1 shadow-glass backdrop-blur-md transform origin-top-left transition-all z-50">
             <button onclick="abrirReglas()" class="w-full text-left px-4 py-3 text-white hover:bg-haxgreen/20 hover:text-haxgreen rounded-lg font-bold tracking-wide transition-colors flex items-center gap-3">
                 <i class="fa-solid fa-scale-balanced"></i> Ver Reglas
@@ -121,13 +77,12 @@
         </div>
     </div>
 
-    <!-- INICIO Y HEADER -->
+    <!-- INICIO -->
     <header id="inicio" class="min-h-screen flex flex-col items-center justify-center px-4 text-center relative z-10">
         <div class="mb-6">
-           <!-- LOGO OFICIAL DE HAXBALL O TU LOGO EN URL DIRECTA -->
-           <img src="https://imgur.com/a/WTocpjn" 
-                onerror="this.src='https://via.placeholder.com/180x180/00C853/000000?text=HaxCalendar'" 
-                alt="HaxCalendar Logo" 
+           <img src="https://imgur.com/a/WTocpjn"
+                onerror="this.src='https://via.placeholder.com/180x180/00C853/000000?text=HaxCalendar'"
+                alt="HaxCalendar Logo"
                 class="w-32 md:w-48 h-auto mx-auto drop-shadow-[0_0_25px_rgba(0,200,83,0.4)] animate-[pulse_4s_ease-in-out_infinite]">
         </div>
         <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-2 uppercase drop-shadow-lg">
@@ -136,16 +91,13 @@
         <p class="text-lg md:text-xl text-gray-400 font-light mb-8 max-w-xl mx-auto tracking-wide">
             Calendario oficial de partidos de la comunidad.
         </p>
-
-        <!-- RELOJ DIGITAL -->
         <div id="reloj-digital" class="text-haxgreen font-mono text-3xl md:text-4xl font-bold tracking-widest my-2 glass-panel px-8 py-3 rounded-2xl shadow-neon border-haxgreen/30">21:45:32</div>
-
         <a href="#agenda" class="mt-10 inline-flex items-center justify-center bg-haxgreen text-black font-extrabold text-lg md:text-xl py-4 px-10 rounded-full transition-all duration-300 hover:bg-haxgreen-light hover:shadow-neon hover:-translate-y-1">
             VER AGENDA <i class="fa-solid fa-arrow-down ml-3"></i>
         </a>
     </header>
 
-    <!-- SECCIÓN AGENDA -->
+    <!-- AGENDA -->
     <section id="agenda" class="py-24 px-4 max-w-4xl mx-auto relative z-10">
         <div class="text-center mb-16">
             <h2 class="text-4xl md:text-5xl font-black mb-2 uppercase tracking-tight">
@@ -153,11 +105,10 @@
             </h2>
             <p id="fecha-actual" class="text-gray-400 font-medium text-lg tracking-wide uppercase">Viernes - 16 de Octubre</p>
         </div>
-
         <div id="contenedor-partidos" class="flex flex-col space-y-6"></div>
     </section>
 
-    <!-- HAXBALL HUB -->
+    <!-- HUB -->
     <section id="hub" class="py-16 px-4 max-w-5xl mx-auto relative z-10">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             <a href="https://www.haxball.com/" target="_blank" class="glass-panel p-6 rounded-2xl text-center group transition-all hover:-translate-y-2 hover:border-haxgreen hover:shadow-neon">
@@ -187,7 +138,6 @@
             </h2>
             <div class="h-1 w-24 bg-haxgreen mx-auto rounded-full"></div>
         </div>
-
         <div id="contenedor-videos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
     </section>
 
@@ -222,161 +172,49 @@
         </div>
     </footer>
 
-    <!-- BOTONES FLOTANTES INFERIORES -->
     <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-4">
         <a href="#inicio" id="btn-volver" class="w-14 h-14 bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-full flex items-center justify-center hover:bg-haxgreen hover:text-black hover:border-haxgreen transition-all opacity-0 invisible translate-y-4 shadow-glass">
             <i class="fa-solid fa-arrow-up text-xl"></i>
         </a>
     </div>
 
-    <!-- TOAST NOTIFICACIÓN -->
     <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 glass-panel border-haxgreen text-white px-8 py-4 rounded-full shadow-2xl z-50 flex items-center gap-3 transition-all duration-300 opacity-0 invisible translate-y-10">
         <i class="fa-solid fa-check-circle text-haxgreen text-xl"></i>
         <span class="font-bold tracking-wide">Usuario Discord Copiado!</span>
     </div>
 
-    <!-- MODAL REGLAS DEL DOCUMENTO -->
+    <!-- MODAL REGLAS -->
     <div id="reglas-modal" class="fixed inset-0 z-[70] hidden flex-col items-center justify-center p-4 backdrop-blur-md bg-black/80 opacity-0 transition-opacity duration-300">
         <div class="w-full max-w-4xl max-h-[85vh] bg-[#0a0a0a] border border-white/20 rounded-2xl shadow-neon flex flex-col overflow-hidden relative transform scale-95 transition-transform duration-300" id="reglas-container">
             <div class="p-6 border-b border-white/10 flex justify-between items-center bg-black/80 relative z-20">
-                <div class="flex items-center gap-4">
-                    <h2 class="text-2xl md:text-3xl font-black text-white tracking-widest uppercase flex items-center gap-3">
-                        <i class="fa-solid fa-file-contract text-haxgreen"></i> NORMAS Y REGLAS
-                    </h2>
-                    <button onclick="abrirLoginAdminReglas()" class="bg-white/5 hover:bg-haxgreen hover:text-black border border-white/10 px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all shadow-sm">
-                        Admin <i class="fa-solid fa-lock text-[10px] ml-1"></i>
-                    </button>
-                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-white tracking-widest uppercase flex items-center gap-3">
+                    <i class="fa-solid fa-file-contract text-haxgreen"></i> NORMAS Y REGLAS
+                </h2>
                 <button onclick="cerrarReglas()" class="text-gray-400 hover:text-red-500 text-4xl leading-none transition-colors">×</button>
             </div>
-            
             <div class="p-6 md:p-10 overflow-y-auto custom-scrollbar relative z-10 bg-[#121212] flex-1">
-                <div class="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1)_0,transparent_100%)]"></div>
                 <div id="contenedor-lista-reglas" class="space-y-10 text-gray-300 text-sm md:text-base leading-relaxed relative z-10 font-medium"></div>
             </div>
         </div>
     </div>
 
-   <!-- MODAL PORTADA DEL DIA / NOTICIAS -->
+    <!-- MODAL NOTICIAS -->
     <div id="noticias-modal" class="fixed inset-0 z-[70] hidden flex-col items-center justify-center p-4 backdrop-blur-md bg-black/80 opacity-0 transition-opacity duration-300">
         <div class="w-full max-w-5xl h-[90vh] bg-[#0a0a0a] border border-white/20 rounded-2xl shadow-neon flex flex-col overflow-hidden relative transform scale-95 transition-transform duration-300" id="noticias-container">
-            
-            <!-- Header Modal -->
             <div class="p-6 border-b border-white/10 flex justify-between items-center bg-black/80 relative z-20 shrink-0">
-                <div class="flex items-center gap-4">
-                    <h2 class="text-2xl md:text-3xl font-black text-white tracking-widest uppercase flex items-center gap-3">
-                        <i class="fa-solid fa-newspaper text-haxgreen"></i> Noticias
-                    </h2>
-                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-white tracking-widest uppercase flex items-center gap-3">
+                    <i class="fa-solid fa-newspaper text-haxgreen"></i> Noticias
+                </h2>
                 <button onclick="cerrarNoticias()" class="text-gray-400 hover:text-red-500 text-4xl leading-none transition-colors">×</button>
             </div>
-            
-            <!-- Contenido Portada del Día - Centrado y con proporción 765x1024 -->
-            <div class="p-4 md:p-6 overflow-y-auto custom-scrollbar relative z-10 bg-[#121212] flex-1 flex flex-col items-center justify-center text-center">
-                <h3 class="text-2xl md:text-4xl font-black text-haxgreen uppercase tracking-widest mb-4 drop-shadow-[0_0_15px_rgba(0,200,83,0.5)] shrink-0">
-                    PORTADA DEL DÍA
-                </h3>
-                
-                <!-- Recuadro Centrado 765x1024 -->
-                <div class="rounded-2xl overflow-hidden glass-panel border border-haxgreen/40 shadow-neon p-3 bg-black/60 mx-auto flex items-center justify-center my-auto" 
-                     style="width: 100%; max-width: 765px; height: auto; max-height: 70vh;">
-                    <img id="img-portada-dia" src="" 
-                         onerror="this.src='https://via.placeholder.com/765x1024/121212/00C853?text=765x1024+PORTADA'"
-                         alt="Portada del Día" 
-                         class="w-full h-full object-contain rounded-xl mx-auto shadow-2xl">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL LOGIN ADMIN -->
-    <div id="login-admin-modal" class="fixed inset-0 z-[80] hidden flex-col items-center justify-center p-4 backdrop-blur-md bg-black/90 opacity-0 transition-opacity duration-300">
-        <div class="bg-[#121212] border border-white/10 p-8 rounded-2xl w-full max-w-sm shadow-glass transform scale-95 transition-transform duration-300" id="login-admin-container">
-            <div class="text-center mb-6">
-                <i class="fa-solid fa-user-shield text-4xl text-haxgreen mb-3"></i>
-                <h3 class="text-2xl font-black text-white uppercase tracking-widest">Acceso Admin</h3>
-            </div>
-            
-            <input type="text" id="admin-user" placeholder="Usuario" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 mb-4 text-white focus:border-haxgreen focus:outline-none transition-colors">
-            <input type="password" id="admin-pass" placeholder="Contraseña" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 mb-2 text-white focus:border-haxgreen focus:outline-none transition-colors">
-            
-            <p id="admin-error-msg" class="text-red-500 text-xs font-bold h-4 mb-4 text-center invisible">Credenciales incorrectas.</p>
-            
-            <div class="flex gap-3">
-                <button onclick="cerrarLoginAdmin()" class="flex-1 bg-white/5 text-gray-300 font-bold py-3 rounded-xl hover:bg-white/10 transition-colors">Cancelar</button>
-                <button onclick="loginAdmin()" class="flex-1 bg-haxgreen text-black font-black py-3 rounded-xl hover:scale-105 transition-transform shadow-neon">Ingresar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL PANEL ADMINISTRACIÓN -->
-    <div id="panel-admin-modal" class="fixed inset-0 z-[80] hidden flex-col items-center justify-center p-4 backdrop-blur-md bg-black/95 opacity-0 transition-opacity duration-300">
-        <div class="w-full max-w-4xl max-h-[85vh] bg-[#0a0a0a] border border-haxgreen/50 rounded-2xl shadow-neon flex flex-col overflow-hidden transform scale-95 transition-transform duration-300" id="panel-admin-container">
-            <div class="p-6 border-b border-white/10 flex flex-col md:flex-row justify-between items-center bg-black/80 gap-4">
-                <h2 class="text-2xl font-black text-haxgreen uppercase tracking-widest flex items-center gap-3">
-                    <i class="fa-solid fa-sliders"></i> Panel de Administración
-                </h2>
-                <div class="flex items-center gap-2 bg-black/60 p-1.5 rounded-xl border border-white/10">
-                    <button id="tab-btn-reglas" class="px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-all bg-haxgreen text-black">Reglas</button>
-                </div>
-                <div class="flex gap-3 items-center">
-                    <button id="btn-add-item" onclick="abrirEditorActual()" class="bg-haxgreen text-black font-bold px-4 py-2 rounded-lg text-sm hover:scale-105 transition-transform uppercase tracking-wider">
-                        <i class="fa-solid fa-plus mr-1"></i> Añadir Regla
-                    </button>
-                    <button onclick="cerrarPanelAdmin()" class="w-10 h-10 flex items-center justify-center bg-white/10 hover:bg-red-500 text-white rounded-lg transition-colors text-xl">
-                        ×
-                    </button>
-                </div>
-            </div>
-            <div class="bg-blue-900/20 border-b border-blue-500/30 px-6 py-3 flex items-start gap-3">
-                <i class="fa-solid fa-circle-info text-blue-400 mt-0.5"></i>
-                <p class="text-xs text-blue-200 leading-relaxed font-medium">
-                    <span class="font-bold text-blue-400">Modo Local:</span> Las modificaciones se guardan en el localStorage del navegador.
-                </p>
-            </div>
-            <div class="p-6 overflow-y-auto custom-scrollbar flex-1 bg-[#121212]">
-                <div id="admin-lista-contenido" class="space-y-3"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL EDITOR DE REGLA -->
-    <div id="editor-regla-modal" class="fixed inset-0 z-[90] hidden flex-col items-center justify-center p-4 backdrop-blur-md bg-black/90 opacity-0 transition-opacity duration-300">
-        <div class="bg-[#121212] border border-white/20 p-6 md:p-8 rounded-2xl w-full max-w-xl shadow-glass flex flex-col transform scale-95 transition-transform duration-300 relative max-h-[90vh]" id="editor-regla-container">
-            <h3 id="editor-regla-titulo" class="text-2xl font-black mb-6 text-white uppercase tracking-widest shrink-0">Editar Regla</h3>
-            <input type="hidden" id="editor-regla-cat-id">
-            <input type="hidden" id="editor-regla-item-letra">
-            
-            <div class="overflow-y-auto custom-scrollbar pr-2 flex-1 flex flex-col space-y-4">
-                <div>
-                    <label class="text-xs font-bold tracking-widest text-haxgreen mb-1 uppercase block">Categoría / Sección</label>
-                    <select id="editor-regla-categoria" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-haxgreen focus:outline-none transition-colors text-sm"></select>
-                </div>
-
-                <div>
-                    <label class="text-xs font-bold tracking-widest text-haxgreen mb-1 uppercase block">Literal / Inciso (ej. a, b, c...)</label>
-                    <input type="text" id="editor-regla-letra-input" placeholder="a" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-haxgreen focus:outline-none transition-colors uppercase">
-                </div>
-                
-                <div>
-                    <label class="text-xs font-bold tracking-widest text-haxgreen mb-1 uppercase block">Texto de la Regla</label>
-                    <textarea id="editor-regla-texto" rows="4" placeholder="Redacta el texto de la regla..." class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-haxgreen focus:outline-none transition-colors custom-scrollbar resize-none"></textarea>
-                </div>
-            </div>
-
-            <div class="flex justify-end gap-3 mt-6 shrink-0 pt-4 border-t border-white/10">
-                <button onclick="cerrarEditorRegla()" class="px-6 py-3 bg-white/5 text-gray-300 font-bold rounded-xl hover:bg-white/10 transition-colors uppercase text-sm tracking-wider">Cancelar</button>
-                <button onclick="guardarRegla()" class="bg-haxgreen text-black font-black px-8 py-3 rounded-xl hover:scale-105 transition-transform shadow-neon uppercase text-sm tracking-wider flex items-center gap-2"><i class="fa-solid fa-floppy-disk"></i> Guardar Regla</button>
+            <div id="noticias-scroll" class="p-4 md:p-8 overflow-y-auto custom-scrollbar relative z-10 bg-[#121212] flex-1">
+                <div id="noticias-lista" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                <article id="noticia-detalle" class="hidden max-w-3xl mx-auto"></article>
             </div>
         </div>
     </div>
 
     <script>
-        // =========================================================================
-        // PORTADA DEL DÍA (PEGÁ ACÁ TU LINK DIRECTO QUE TERMINE EN .JPG O .PNG)
-        // =========================================================================
-        const PORTADA_IMAGEN_URL = "";
-
         const SIMULAR_SIN_PARTIDOS = 'off';
 
         const DICCIONARIO_TORNEOS = {
@@ -392,14 +230,13 @@
             "RS": "RECOPA SUDAMERICANA",
             "AM": "AMISTOSO",
         };
-    
 
         const ESTILOS_TORNEO = {
             "EUROPA LEAGUE": "bg-amber-500/10 text-amber-400 border-amber-500/40 shadow-[0_0_10px_rgba(245,158,11,0.2)]",
             "CHAMPIONS LEAGUE": "bg-cyan-500/10 text-cyan-400 border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)]",
             "SUPERCOPA EUROPEA": "bg-cyan-500/10 text-cyan-400 border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)]",
             "RECOPA SUDAMERICANA": "bg-cyan-500/10 text-cyan-400 border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)]",
-             "AMISTOSO": "bg-cyan-500/10 text-cyan-400 border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)]",
+            "AMISTOSO": "bg-cyan-500/10 text-cyan-400 border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)]",
             "LIBERTADORES": "bg-yellow-500/10 text-yellow-400 border-yellow-500/40 shadow-[0_0_10px_rgba(234,179,8,0.2)]",
             "SUDAMERICANA": "bg-emerald-500/10 text-emerald-400 border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.2)]",
             "COPA AMERICA BIG X3": "bg-rose-500/10 text-rose-400 border-rose-500/40 shadow-[0_0_10px_rgba(244,63,94,0.2)]",
@@ -407,6 +244,8 @@
             "MUNDIAL": "bg-purple-500/10 text-purple-400 border-purple-500/40 shadow-[0_0_10px_rgba(168,85,247,0.2)]",
             "EUROCOPA BIG X3": "bg-blue-500/10 text-blue-400 border-blue-500/40 shadow-[0_0_10px_rgba(59,130,246,0.2)]"
         };
+
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
         function formatearNombreTorneo(torneoInput) {
             if (!torneoInput) return "PARTIDO AMISTOSO";
@@ -432,6 +271,57 @@
             { titulo: "Brasil vs Peru", fecha: "20 de Diciembre", id_youtube: "956xxARm924" },
             { titulo: "Boca vs Fluminense", fecha: "15 de Febrero", id_youtube: "KPMUjSr0Jvg" }
         ];
+
+        // Lo administra la app (no editar a mano el contenido entre los marcadores).
+        const REGLAS = /*REGLAS_INICIO*/[
+    {
+        "titulo": "1) ORGANIZACION DE PARTIDOS OFICIALES",
+        "items": [
+            { "letra": "a", "texto": "Previo a un Inicio de un Partido se realizara un sorteo con el boton \"Rand\" hasta llegar a 2 Equipos con 5 Jugadores cada uno." },
+            { "letra": "b", "texto": "Seran 5v5 en el inicio del partido, lo minimo es 4v4." },
+            { "letra": "c", "texto": "Para meter jugadores se debera meter por orden en el que estan en el menu de Espectadores." },
+            { "letra": "d", "texto": "Se debera jugar en un host con nombre adecuado para hacer referencia al Encuentro." },
+            { "letra": "e", "texto": "Si al realizar el sorteo de \"Rand\" se vuelven a meter los mismos jugadores del partido anterior se debera realizar nuevamente hasta tener equipos con al menos \"1 Jugador por equipo que no haya jugado el encuentro anterior." }
+        ]
+    },
+    {
+        "titulo": "2) PARTIDO OFICIAL",
+        "items": [
+            { "letra": "a", "texto": "El Tiempo indicado para cada Etapa es de 10 Minutos, Primer tiempo 10 y Segundo 10, Si hay un empate en una serie eliminatoria se jugara con Alargue de 5 Minutos cada tiempo, si el empate persiste, Penales 5v1." },
+            { "letra": "b", "texto": "1.B Deberan ser 5 Jugadores por cada equipo al inicio del partido, se tomara el encuentro como \"Abandonado\" si un equipo pierde todos sus jugadores llegando a 0, se le dara por ganado al Rival automaticamente." },
+            { "letra": "c", "texto": "Si la pelota transpasa la pared se debera reanudar haciendo RR, y poniendo los minutos que faltaban." },
+            { "letra": "d", "texto": "En caso de que un jugador perjudique asi equipo colocando mucho LAG y haciendo que abandonen, se debera abrir una investigacion para descubrir que jugador fue, el partido no se considera abandonado por un abandono accidental." },
+            { "letra": "e", "texto": "Un Equipo no puede ser perjudicado por un administrador no permitido para hacer cambios en el partido, Hoster, Admins para controlar la sala, el hoster puede hacer cambios siempre y cuando pida permiso, owner y staffs pueden hacerlo libre pero sin alterar resultados." }
+        ]
+    },
+    {
+        "titulo": "3) REGLAS",
+        "items": [
+            { "letra": "a", "texto": "No se puede hacer gol en contra (troll) aproposito, eso deriba a amonestacion y anulacion de gol." },
+            { "letra": "b", "texto": "Al llegar a 3 Amonestaciones requiere una sancion evaluada por el Staff y equipo directivo de la organizacion." },
+            { "letra": "c", "texto": "Cada equipo debera tener 5 jugadores en cancha, no se podran añadir mas jugadores, eso deriba a una amonestacion al que realizo el cambio, si fue por accidente se le perdonara, pero si se repite se tomara en serio." },
+            { "letra": "d", "texto": "Acoso e intimidad: No se tolera el acoso personal, la divulgación de información privada de terceros (doxxing) ni las amenazas." },
+            { "letra": "e", "texto": "Tolerancia cero a la discriminación: Quedan estrictamente prohibidos los comentarios o conductas de carácter racista, xenófobo, homófobo o discriminatorio." },
+            { "letra": "f", "texto": "Respeto: Se permite la competitividad y el debate, pero siempre dentro de los límites del respeto hacia los demás." },
+            { "letra": "g", "texto": "Pausas de Juego: Se debera pausar el partido al llegar a las 4 Advertencias de LAG en la sala, se suspendera el juego durante 2 Minutos hasta calmar el LAG de la sala o arreglar algun problema." },
+            { "letra": "h", "texto": "Pausas de Juego: Si un jugador falta el respeto al Owner o a un Staff durante una Revision de VAR, Una Pausa por LAG, o lo que sea se debera advertirle, si consiste se debera expulsarlo del partido y se debera meter a un nuevo jugador al equipo que fue expulsado." },
+            { "letra": "i", "texto": "Cada equipo debera de tener un Capitan para manejar los equipos, podra pedir cambios pero respetando la Regla 1.C." }
+        ]
+    },
+    {
+        "titulo": "4) PROTOCOLO DE HOMENAJE",
+        "items": [
+            { "letra": "a", "texto": "Se debera guardar silencio absoluto por un Minuto para homenajear a la victima/victimas." },
+            { "letra": "b", "texto": "Cualquier jugador que falte el respeto debera ser investigado, la sancion puede ser grave segun el grado." },
+            { "letra": "c", "texto": "Los jugadores deberan hacer un circulo o quedarse en la posicion original donde estaban al inicio del homenaje (En Fila)." },
+            { "letra": "d", "texto": "Los Jugadores no podran hablar en el homenaje, quien hable sera sancionado levemente pero con advertencia." },
+            { "letra": "e", "texto": "Se colocara en el stream una placa conmemorativa para el fallecido." },
+            { "letra": "f", "texto": "Si un jugador sufre una perdida familiar o quiere homenajear a su pais si sufre un desastre, podra hablar con el staff/owner para ver si se podra hacer un homenaje, nunca dudes con el staff, siempre estaremos contigo." }
+        ]
+    }
+]/*REGLAS_FIN*/;
+
+        const NOTICIAS = /*NOTICIAS_INICIO*/[]/*NOTICIAS_FIN*/;
 
         function renderizarPartidos() {
             const container = document.getElementById('contenedor-partidos');
@@ -465,24 +355,22 @@
                         </span>
                     `;
                 }
-                
+
                 const showRes = partido.mostrar_resultado === 'on' ? 'block' : 'hidden';
                 const torneoNombreExtendido = formatearNombreTorneo(partido.torneo);
                 const estiloTorneo = ESTILOS_TORNEO[torneoNombreExtendido] || "bg-haxgreen/10 text-haxgreen border-haxgreen/40 shadow-neon";
 
-                const cardHTML = `
+                container.innerHTML += `
                     <article class="match-card glass-panel rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-6 animate-fade-up" style="animation-delay: ${index * 0.1}s">
                         <div class="flex-1 w-full flex flex-col items-center md:items-start gap-3">
                             <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-black tracking-widest uppercase border ${estiloTorneo}">
                                 <i class="fa-solid fa-trophy text-[11px] opacity-80"></i>
                                 ${torneoNombreExtendido}
                             </span>
-                            
                             <h3 class="text-2xl md:text-3xl font-black uppercase tracking-wider text-gray-100">
                                 ${partido.equipo1} <span class="text-haxgreen font-normal mx-2 text-xl">VS</span> ${partido.equipo2}
                             </h3>
                         </div>
-                        
                         <div class="flex flex-col sm:flex-row items-center gap-5 shrink-0">
                             <div class="flex flex-col items-center gap-2">
                                 ${badgeEstadoHTML}
@@ -496,17 +384,15 @@
                         </div>
                     </article>
                 `;
-                container.innerHTML += cardHTML;
             });
         }
 
         function renderizarVideos() {
             const container = document.getElementById('contenedor-videos');
             container.innerHTML = '';
-
             VIDEOS_DESTACADOS.forEach((video, index) => {
                 const imgUrl = `https://img.youtube.com/vi/${video.id_youtube}/hqdefault.jpg`;
-                const cardHTML = `
+                container.innerHTML += `
                     <a href="https://www.youtube.com/watch?v=${video.id_youtube}" target="_blank" class="group block glass-panel rounded-2xl overflow-hidden hover:border-haxgreen transition-all duration-300 hover:-translate-y-2 hover:shadow-neon animate-fade-up" style="animation-delay: ${index * 0.1}s">
                         <div class="relative overflow-hidden aspect-video bg-black">
                             <img src="${imgUrl}" alt="${video.titulo}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100">
@@ -523,7 +409,6 @@
                         </div>
                     </a>
                 `;
-                container.innerHTML += cardHTML;
             });
         }
 
@@ -544,82 +429,123 @@
         }
 
         function copiarDiscord() {
-            const txt = "nnahh_arg (Discord de EspnHaxball)";
             const el = document.createElement('textarea');
-            el.value = txt;
+            el.value = "nnahh_arg (Discord de EspnHaxball)";
             document.body.appendChild(el);
             el.select();
             document.execCommand('copy');
             document.body.removeChild(el);
-
             const toast = document.getElementById('toast');
             toast.classList.remove('opacity-0', 'invisible', 'translate-y-10');
             setTimeout(() => toast.classList.add('opacity-0', 'invisible', 'translate-y-10'), 3000);
         }
 
+        function cerrarMenu() {
+            const menu = document.getElementById('dropdown-menu');
+            menu.classList.add('hidden'); menu.classList.remove('flex');
+        }
         function toggleMenu() {
             const menu = document.getElementById('dropdown-menu');
-            menu.classList.toggle('hidden');
-            menu.classList.toggle('flex');
+            menu.classList.toggle('hidden'); menu.classList.toggle('flex');
         }
-
         document.addEventListener('click', function(event) {
             const menu = document.getElementById('dropdown-menu');
             const button = menu.previousElementSibling;
-            if (menu && button && !menu.contains(event.target) && !button.contains(event.target) && !menu.classList.contains('hidden')) {
-                menu.classList.add('hidden');
-                menu.classList.remove('flex');
-            }
+            if (!menu.contains(event.target) && !button.contains(event.target)) cerrarMenu();
         });
 
-        function abrirReglas() {
-            const menu = document.getElementById('dropdown-menu');
-            menu.classList.add('hidden'); menu.classList.remove('flex');
-
-            renderizarReglasUsuario();
-
-            const modal = document.getElementById('reglas-modal');
-            const container = document.getElementById('reglas-container');
+        // ---- Modales genéricos ----
+        function abrirModal(modalId, contId) {
+            const modal = document.getElementById(modalId), cont = document.getElementById(contId);
             modal.classList.remove('hidden'); modal.classList.add('flex');
-            setTimeout(() => { modal.classList.remove('opacity-0'); container.classList.remove('scale-95'); }, 10);
+            setTimeout(() => { modal.classList.remove('opacity-0'); cont.classList.remove('scale-95'); }, 10);
         }
-
-        function cerrarReglas() {
-            const modal = document.getElementById('reglas-modal');
-            const container = document.getElementById('reglas-container');
-            modal.classList.add('opacity-0'); container.classList.add('scale-95');
+        function cerrarModal(modalId, contId) {
+            const modal = document.getElementById(modalId), cont = document.getElementById(contId);
+            modal.classList.add('opacity-0'); cont.classList.add('scale-95');
             setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
         }
 
-        function abrirNoticias() {
-            const menu = document.getElementById('dropdown-menu');
-            menu.classList.add('hidden'); menu.classList.remove('flex');
-            
-            const imgEl = document.getElementById('img-portada-dia');
-            if (imgEl) {
-                imgEl.src = PORTADA_IMAGEN_URL;
+        // ---- Reglas ----
+        function renderizarReglas() {
+            const container = document.getElementById('contenedor-lista-reglas');
+            if (!REGLAS.length) {
+                container.innerHTML = '<p class="text-center text-gray-500">Todavía no hay reglas cargadas.</p>';
+                return;
             }
-            
-            const modal = document.getElementById('noticias-modal');
-            const container = document.getElementById('noticias-container');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
-            setTimeout(() => { modal.classList.remove('opacity-0'); container.classList.remove('scale-95'); }, 10);
+            container.innerHTML = REGLAS.map(cat => `
+                <section class="mb-8">
+                    <h3 class="text-xl font-black text-haxgreen mb-4 border-b border-white/10 pb-2 uppercase tracking-wide">${esc(cat.titulo)}</h3>
+                    <ul class="space-y-4 pl-2">
+                        ${(cat.items || []).map(it => `
+                            <li class="flex gap-3">
+                                <span class="text-haxgreen font-black shrink-0">${esc(it.letra)})</span>
+                                <p class="whitespace-pre-line">${esc(it.texto)}</p>
+                            </li>`).join('')}
+                    </ul>
+                </section>`).join('');
         }
+        function abrirReglas() { cerrarMenu(); renderizarReglas(); abrirModal('reglas-modal', 'reglas-container'); }
+        function cerrarReglas() { cerrarModal('reglas-modal', 'reglas-container'); }
 
-        function cerrarNoticias() {
-            const modal = document.getElementById('noticias-modal');
-            const container = document.getElementById('noticias-container');
-            modal.classList.add('opacity-0'); container.classList.add('scale-95');
-            setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
+        // ---- Noticias ----
+        function renderizarNoticias() {
+            const lista = document.getElementById('noticias-lista');
+            if (!NOTICIAS.length) {
+                lista.innerHTML = `
+                    <div class="col-span-full text-center py-20 text-gray-500">
+                        <i class="fa-regular fa-newspaper text-6xl mb-4"></i>
+                        <p class="text-lg font-bold">Todavía no hay noticias.</p>
+                    </div>`;
+                return;
+            }
+            lista.innerHTML = NOTICIAS.map((n, i) => `
+                <button onclick="verNoticia(${i})" class="group text-left glass-panel rounded-2xl overflow-hidden hover:border-haxgreen transition-all duration-300 hover:-translate-y-2 hover:shadow-neon animate-fade-up" style="animation-delay: ${i * 0.05}s">
+                    <div class="aspect-video bg-black overflow-hidden">
+                        <img src="${esc(n.imagen)}" alt="${esc(n.titulo)}" loading="lazy" onerror="this.style.visibility='hidden'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-black text-white group-hover:text-haxgreen transition-colors leading-snug">${esc(n.titulo)}</h3>
+                        <p class="text-gray-500 text-xs mt-2"><i class="fa-regular fa-calendar-days mr-1"></i> ${esc(n.fecha)}</p>
+                    </div>
+                </button>`).join('');
         }
+        function verNoticia(i) {
+            const n = NOTICIAS[i]; if (!n) return;
+            document.getElementById('noticias-lista').classList.add('hidden');
+            const d = document.getElementById('noticia-detalle');
+            d.innerHTML = `
+                <button onclick="volverNoticias()" class="mb-6 inline-flex items-center gap-2 text-haxgreen font-bold uppercase tracking-wider text-sm hover:text-white transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Volver a noticias
+                </button>
+                <img src="${esc(n.imagen)}" alt="${esc(n.titulo)}" onerror="this.style.display='none'" class="w-full rounded-2xl border border-haxgreen/30 shadow-neon mb-6 max-h-[60vh] object-contain bg-black">
+                <h3 class="text-3xl md:text-4xl font-black text-white leading-tight mb-2">${esc(n.titulo)}</h3>
+                <p class="text-gray-500 text-sm mb-6"><i class="fa-regular fa-calendar-days mr-1"></i> ${esc(n.fecha)}</p>
+                <p class="text-gray-300 text-base md:text-lg leading-relaxed whitespace-pre-line">${esc(n.descripcion)}</p>`;
+            d.classList.remove('hidden');
+            document.getElementById('noticias-scroll').scrollTop = 0;
+        }
+        function volverNoticias() {
+            document.getElementById('noticia-detalle').classList.add('hidden');
+            document.getElementById('noticias-lista').classList.remove('hidden');
+            document.getElementById('noticias-scroll').scrollTop = 0;
+        }
+        function abrirNoticias() {
+            cerrarMenu(); renderizarNoticias(); volverNoticias();
+            abrirModal('noticias-modal', 'noticias-container');
+        }
+        function cerrarNoticias() { cerrarModal('noticias-modal', 'noticias-container'); }
+
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            if (!document.getElementById('reglas-modal').classList.contains('hidden')) cerrarReglas();
+            if (!document.getElementById('noticias-modal').classList.contains('hidden')) cerrarNoticias();
+        });
 
         window.addEventListener('scroll', () => {
             const btn = document.getElementById('btn-volver');
-            if (window.scrollY > 300) {
-                btn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
-            } else {
-                btn.classList.add('opacity-0', 'invisible', 'translate-y-4');
-            }
+            if (window.scrollY > 300) btn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+            else btn.classList.add('opacity-0', 'invisible', 'translate-y-4');
         });
 
         // FONDO ESTRELLAS
@@ -643,10 +569,9 @@
             stars.forEach(st => {
                 st.y -= st.sp;
                 st.o += 0.005 * st.od;
-                if(st.o >= 0.8) st.od = -1;
-                if(st.o <= 0.1) st.od = 1;
-                if(st.y < 0) { st.y = h; st.x = Math.random() * w; }
-                
+                if (st.o >= 0.8) st.od = -1;
+                if (st.o <= 0.1) st.od = 1;
+                if (st.y < 0) { st.y = h; st.x = Math.random() * w; }
                 ctxBg.fillStyle = st.color;
                 ctxBg.globalAlpha = st.o;
                 ctxBg.beginPath(); ctxBg.arc(st.x, st.y, st.s, 0, Math.PI*2); ctxBg.fill();
@@ -655,134 +580,13 @@
             requestAnimationFrame(animStars);
         }
 
-        // REGLAS Y ADMIN CRUD
-        let reglasArray = [];
-        const STORAGE_RULES_KEY = 'haxcalendar_rules_v1';
-
-        const REGLAS_DEFAULT = [
-            {
-                id: "cat_1",
-                titulo: "1) ORGANIZACION DE PARTIDOS OFICIALES",
-                items: [
-                    { letra: "a", texto: "Previo a un Inicio de un Partido se realizara un sorteo con el boton \"Rand\" hasta llegar a 2 Equipos con 5 Jugadores cada uno" },
-                    { letra: "b", texto: "Seran 5v5 en el inicio del partido, lo minimo es 4v4" },
-                    { letra: "c", texto: "Para meter jugadores se debera meter por orden en el que estan en el menu de Espectadores" }
-                ]
-            }
-        ];
-
-        function cargarDatosLocales() {
-            const rulesData = localStorage.getItem(STORAGE_RULES_KEY);
-            if (rulesData) {
-                reglasArray = JSON.parse(rulesData);
-            } else {
-                reglasArray = JSON.parse(JSON.stringify(REGLAS_DEFAULT));
-                guardarReglasLocal();
-            }
-        }
-
-        function guardarReglasLocal() {
-            localStorage.setItem(STORAGE_RULES_KEY, JSON.stringify(reglasArray));
-        }
-
-        function renderizarReglasUsuario() {
-            const container = document.getElementById('contenedor-lista-reglas');
-            container.innerHTML = '';
-
-            reglasArray.forEach(cat => {
-                let itemsHTML = '';
-                cat.items.forEach(it => {
-                    itemsHTML += `
-                        <li class="flex gap-3">
-                            <span class="text-haxgreen font-black shrink-0">${it.letra})</span> 
-                            <p>${it.texto}.</p>
-                        </li>
-                    `;
-                });
-
-                const catHTML = `
-                    <section class="mb-8">
-                        <h3 class="text-xl font-black text-haxgreen mb-4 border-b border-white/10 pb-2 uppercase tracking-wide">${cat.titulo}</h3>
-                        <ul class="space-y-4 pl-2">
-                            ${itemsHTML}
-                        </ul>
-                    </section>
-                `;
-                container.innerHTML += catHTML;
-            });
-        }
-
-        function abrirLoginAdminReglas() { cerrarReglas(); abrirLoginAdminModal(); }
-        function abrirLoginAdminModal() {
-            const modal = document.getElementById('login-admin-modal');
-            const container = document.getElementById('login-admin-container');
-            document.getElementById('admin-error-msg').classList.add('invisible'); 
-            modal.classList.remove('hidden'); modal.classList.add('flex');
-            setTimeout(() => { modal.classList.remove('opacity-0'); container.classList.remove('scale-95'); }, 10);
-        }
-        function cerrarLoginAdmin() {
-            const modal = document.getElementById('login-admin-modal');
-            const container = document.getElementById('login-admin-container');
-            modal.classList.add('opacity-0'); container.classList.add('scale-95');
-            setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
-        }
-        function loginAdmin() {
-            const user = document.getElementById('admin-user').value;
-            const pass = document.getElementById('admin-pass').value;
-            if (user === 'NNAHH' && pass === '2233') {
-                document.getElementById('admin-user').value = '';
-                document.getElementById('admin-pass').value = '';
-                cerrarLoginAdmin();
-                abrirPanelAdmin();
-            } else {
-                document.getElementById('admin-error-msg').classList.remove('invisible');
-            }
-        }
-        function abrirPanelAdmin() {
-            renderizarAdminContenido();
-            const modal = document.getElementById('panel-admin-modal');
-            const container = document.getElementById('panel-admin-container');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
-            setTimeout(() => { modal.classList.remove('opacity-0'); container.classList.remove('scale-95'); }, 10);
-        }
-        function cerrarPanelAdmin() {
-            const modal = document.getElementById('panel-admin-modal');
-            const container = document.getElementById('panel-admin-container');
-            modal.classList.add('opacity-0'); container.classList.add('scale-95');
-            setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
-        }
-        function renderizarAdminContenido() {
-            const container = document.getElementById('admin-lista-contenido');
-            container.innerHTML = '';
-            reglasArray.forEach(cat => {
-                let itemsAdminHTML = '';
-                cat.items.forEach(it => {
-                    itemsAdminHTML += `
-                        <div class="bg-black/40 border border-white/5 rounded-lg p-3 flex justify-between items-center my-2">
-                            <div class="flex-1 pr-3">
-                                <span class="text-haxgreen font-bold mr-2">${it.letra})</span>
-                                <span class="text-gray-300 text-sm">${it.texto}</span>
-                            </div>
-                        </div>
-                    `;
-                });
-                container.innerHTML += `
-                    <div class="bg-black/50 border border-white/10 rounded-xl p-5 mb-4">
-                        <h4 class="text-haxgreen font-black text-base uppercase mb-3 border-b border-white/10 pb-2">${cat.titulo}</h4>
-                        <div class="space-y-2">${itemsAdminHTML}</div>
-                    </div>
-                `;
-            });
-        }
-
         window.onload = () => {
-            actualizarFecha(); 
-            iniciarReloj(); 
-            initStars(); 
+            actualizarFecha();
+            iniciarReloj();
+            initStars();
             animStars();
             renderizarPartidos();
             renderizarVideos();
-            cargarDatosLocales();
             window.addEventListener('resize', initStars);
         };
     </script>

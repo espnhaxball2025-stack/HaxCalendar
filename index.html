@@ -4,7 +4,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HaxCalendar - Oficial</title>
-<link rel="icon" type="image/png" href="./haxcalendarlogo.png">
+    <link rel="icon" type="image/png" href="https://imgur.com/a/WTocpjn">
 
     <link rel="preconnect" href="https://fonts.googleapis.com/">
     <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
@@ -74,16 +74,19 @@
             <button onclick="abrirNoticias()" class="w-full text-left px-4 py-3 text-white hover:bg-haxgreen/20 hover:text-haxgreen rounded-lg font-bold tracking-wide transition-colors flex items-center gap-3">
                 <i class="fa-solid fa-newspaper"></i> Noticias
             </button>
+            <a href="museo/index.html" class="w-full text-left px-4 py-3 text-white hover:bg-haxgreen/20 hover:text-haxgreen rounded-lg font-bold tracking-wide transition-colors flex items-center gap-3">
+                <i class="fa-solid fa-landmark"></i> Museo
+            </a>
         </div>
     </div>
 
     <!-- INICIO -->
     <header id="inicio" class="min-h-screen flex flex-col items-center justify-center px-4 text-center relative z-10">
         <div class="mb-6">
-         <img src="./haxcalendarlogo.png"
-     alt="HaxCalendar Logo"
-     class="w-32 md:w-48 h-auto mx-auto drop-shadow-[0_0_25px_rgba(0,200,83,0.4)] animate-[pulse_4s_ease-in-out_infinite]">
-            
+           <img src="https://imgur.com/a/WTocpjn"
+                onerror="this.src='https://via.placeholder.com/180x180/00C853/000000?text=HaxCalendar'"
+                alt="HaxCalendar Logo"
+                class="w-32 md:w-48 h-auto mx-auto drop-shadow-[0_0_25px_rgba(0,200,83,0.4)] animate-[pulse_4s_ease-in-out_infinite]">
         </div>
         <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-2 uppercase drop-shadow-lg">
             Hax<span class="text-transparent bg-clip-text bg-gradient-to-r from-haxgreen to-haxgreen-light">Calendar</span>
@@ -139,6 +142,30 @@
             <div class="h-1 w-24 bg-haxgreen mx-auto rounded-full"></div>
         </div>
         <div id="contenedor-videos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- MINIJUEGO: MUSEO VIRTUAL -->
+    <section id="minijuego" class="py-24 px-4 max-w-5xl mx-auto relative z-10">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-black mb-4 uppercase tracking-tight">
+                Mini<span class="text-haxgreen">juego</span>
+            </h2>
+            <div class="h-1 w-24 bg-haxgreen mx-auto rounded-full"></div>
+        </div>
+        <div class="glass-panel rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8 md:gap-12 hover:border-haxgreen/40 transition-colors">
+            <div class="shrink-0 w-28 h-28 md:w-36 md:h-36 rounded-full bg-haxgreen/10 border border-haxgreen/40 shadow-neon flex items-center justify-center">
+                <i class="fa-solid fa-landmark text-5xl md:text-6xl text-haxgreen"></i>
+            </div>
+            <div class="text-center md:text-left flex-1">
+                <h3 class="text-3xl md:text-4xl font-black uppercase tracking-tight leading-none mb-3">Museo Oficial ESPN Haxball</h3>
+                <p class="text-gray-400 text-base md:text-lg mb-6 max-w-xl">
+                    Recorré las salas con tu propia ficha y conocé los 12 trofeos de la comunidad. Acercate a cada pedestal y HaxBot te cuenta su historia.
+                </p>
+                <a href="museo/index.html" class="inline-flex items-center justify-center gap-3 bg-haxgreen text-black font-extrabold text-lg py-4 px-10 rounded-full transition-all duration-300 hover:bg-haxgreen-light hover:shadow-neon hover:-translate-y-1">
+                    <i class="fa-solid fa-door-open"></i> IR AL MUSEO VIRTUAL
+                </a>
+            </div>
+        </div>
     </section>
 
     <!-- BANNER STREAMING -->
@@ -215,7 +242,7 @@
     </div>
 
     <script>
-        const SIMULAR_SIN_PARTIDOS = 'on';
+        const SIMULAR_SIN_PARTIDOS = 'off';
 
         const DICCIONARIO_TORNEOS = {
             "EU": "EUROPA LEAGUE",
@@ -259,9 +286,9 @@
                 equipo1: "BRASIL",
                 equipo2: "PERU",
                 torneo: "AM",
-                resultado: "12-12",
-                mostrar_resultado: "on",
-                estado: "FINALIZADO",
+                resultado: "9 - 9",
+                mostrar_resultado: "off",
+                estado: "EN VIVO",
                 hora: "22:00 PM"
             },
         ];
@@ -277,169 +304,51 @@
     {
         "titulo": "1) ORGANIZACION DE PARTIDOS OFICIALES",
         "items": [
-            {
-                "letra": "a",
-                "texto": "Previo a un Inicio de un Partido se realizara un sorteo con el boton \"Rand\" hasta llegar a 2 Equipos con 5 Jugadores cada uno."
-            },
-            {
-                "letra": "b",
-                "texto": "Seran 5v5 en el inicio del partido, lo minimo es 4v4."
-            },
-            {
-                "letra": "c",
-                "texto": "Para meter jugadores se debera meter por orden en el que estan en el menu de Espectadores."
-            },
-            {
-                "letra": "d",
-                "texto": "Se debera jugar en un host con nombre adecuado para hacer referencia al Encuentro."
-            },
-            {
-                "letra": "e",
-                "texto": "Si al realizar el sorteo de \"Rand\" se vuelven a meter los mismos jugadores del partido anterior se debera realizar nuevamente hasta tener equipos con al menos \"1 Jugador por equipo que no haya jugado el encuentro anterior."
-            }
+            { "letra": "a", "texto": "Previo a un Inicio de un Partido se realizara un sorteo con el boton \"Rand\" hasta llegar a 2 Equipos con 5 Jugadores cada uno." },
+            { "letra": "b", "texto": "Seran 5v5 en el inicio del partido, lo minimo es 4v4." },
+            { "letra": "c", "texto": "Para meter jugadores se debera meter por orden en el que estan en el menu de Espectadores." },
+            { "letra": "d", "texto": "Se debera jugar en un host con nombre adecuado para hacer referencia al Encuentro." },
+            { "letra": "e", "texto": "Si al realizar el sorteo de \"Rand\" se vuelven a meter los mismos jugadores del partido anterior se debera realizar nuevamente hasta tener equipos con al menos \"1 Jugador por equipo que no haya jugado el encuentro anterior." }
         ]
     },
     {
         "titulo": "2) PARTIDO OFICIAL",
         "items": [
-            {
-                "letra": "a",
-                "texto": "El Tiempo indicado para cada Etapa es de 10 Minutos, Primer tiempo 10 y Segundo 10, Si hay un empate en una serie eliminatoria se jugara con Alargue de 5 Minutos cada tiempo, si el empate persiste, Penales 5v1."
-            },
-            {
-                "letra": "b",
-                "texto": "1.B Deberan ser 5 Jugadores por cada equipo al inicio del partido, se tomara el encuentro como \"Abandonado\" si un equipo pierde todos sus jugadores llegando a 0, se le dara por ganado al Rival automaticamente."
-            },
-            {
-                "letra": "c",
-                "texto": "Si la pelota transpasa la pared se debera reanudar haciendo RR, y poniendo los minutos que faltaban."
-            },
-            {
-                "letra": "d",
-                "texto": "En caso de que un jugador perjudique asi equipo colocando mucho LAG y haciendo que abandonen, se debera abrir una investigacion para descubrir que jugador fue, el partido no se considera abandonado por un abandono accidental."
-            },
-            {
-                "letra": "e",
-                "texto": "Un Equipo no puede ser perjudicado por un administrador no permitido para hacer cambios en el partido, Hoster, Admins para controlar la sala, el hoster puede hacer cambios siempre y cuando pida permiso, owner y staffs pueden hacerlo libre pero sin alterar resultados."
-            },
-            {
-                "letra": "f",
-                "texto": "Si una jugada es defendida por \nun \"Segundo Arquero\" Que esta tocando la linea junto al Arquero Original se cobrara tiro penal en un mapa distinto, Lo mismo si toca el palo"
-            },
-            {
-                "letra": "g",
-                "texto": "En Caso de que un Partido Termine en Empate ya sea partido de eliminacion no habra Alargue, Habra GOL DE ORO  Con un Maximo de 20 Minutos, si no hay gol en esos 20 Minutos Se van a Penales"
-            }
+            { "letra": "a", "texto": "El Tiempo indicado para cada Etapa es de 10 Minutos, Primer tiempo 10 y Segundo 10, Si hay un empate en una serie eliminatoria se jugara con Alargue de 5 Minutos cada tiempo, si el empate persiste, Penales 5v1." },
+            { "letra": "b", "texto": "1.B Deberan ser 5 Jugadores por cada equipo al inicio del partido, se tomara el encuentro como \"Abandonado\" si un equipo pierde todos sus jugadores llegando a 0, se le dara por ganado al Rival automaticamente." },
+            { "letra": "c", "texto": "Si la pelota transpasa la pared se debera reanudar haciendo RR, y poniendo los minutos que faltaban." },
+            { "letra": "d", "texto": "En caso de que un jugador perjudique asi equipo colocando mucho LAG y haciendo que abandonen, se debera abrir una investigacion para descubrir que jugador fue, el partido no se considera abandonado por un abandono accidental." },
+            { "letra": "e", "texto": "Un Equipo no puede ser perjudicado por un administrador no permitido para hacer cambios en el partido, Hoster, Admins para controlar la sala, el hoster puede hacer cambios siempre y cuando pida permiso, owner y staffs pueden hacerlo libre pero sin alterar resultados." }
         ]
     },
     {
         "titulo": "3) REGLAS",
         "items": [
-            {
-                "letra": "a",
-                "texto": "No se puede hacer gol en contra (troll) aproposito, eso deriba a amonestacion y anulacion de gol."
-            },
-            {
-                "letra": "b",
-                "texto": "Al llegar a 3 Amonestaciones requiere una sancion evaluada por el Staff y equipo directivo de la organizacion."
-            },
-            {
-                "letra": "c",
-                "texto": "Cada equipo debera tener 5 jugadores en cancha, no se podran añadir mas jugadores, eso deriba a una amonestacion al que realizo el cambio, si fue por accidente se le perdonara, pero si se repite se tomara en serio."
-            },
-            {
-                "letra": "d",
-                "texto": "Acoso e intimidad: No se tolera el acoso personal, la divulgación de información privada de terceros (doxxing) ni las amenazas."
-            },
-            {
-                "letra": "e",
-                "texto": "Tolerancia cero a la discriminación: Quedan estrictamente prohibidos los comentarios o conductas de carácter racista, xenófobo, homófobo o discriminatorio."
-            },
-            {
-                "letra": "f",
-                "texto": "Respeto: Se permite la competitividad y el debate, pero siempre dentro de los límites del respeto hacia los demás."
-            },
-            {
-                "letra": "g",
-                "texto": "Pausas de Juego: Se debera pausar el partido al llegar a las 4 Advertencias de LAG en la sala, se suspendera el juego durante 2 Minutos hasta calmar el LAG de la sala o arreglar algun problema."
-            },
-            {
-                "letra": "h",
-                "texto": "Pausas de Juego: Si un jugador falta el respeto al Owner o a un Staff durante una Revision de VAR, Una Pausa por LAG, o lo que sea se debera advertirle, si consiste se debera expulsarlo del partido y se debera meter a un nuevo jugador al equipo que fue expulsado."
-            }
+            { "letra": "a", "texto": "No se puede hacer gol en contra (troll) aproposito, eso deriba a amonestacion y anulacion de gol." },
+            { "letra": "b", "texto": "Al llegar a 3 Amonestaciones requiere una sancion evaluada por el Staff y equipo directivo de la organizacion." },
+            { "letra": "c", "texto": "Cada equipo debera tener 5 jugadores en cancha, no se podran añadir mas jugadores, eso deriba a una amonestacion al que realizo el cambio, si fue por accidente se le perdonara, pero si se repite se tomara en serio." },
+            { "letra": "d", "texto": "Acoso e intimidad: No se tolera el acoso personal, la divulgación de información privada de terceros (doxxing) ni las amenazas." },
+            { "letra": "e", "texto": "Tolerancia cero a la discriminación: Quedan estrictamente prohibidos los comentarios o conductas de carácter racista, xenófobo, homófobo o discriminatorio." },
+            { "letra": "f", "texto": "Respeto: Se permite la competitividad y el debate, pero siempre dentro de los límites del respeto hacia los demás." },
+            { "letra": "g", "texto": "Pausas de Juego: Se debera pausar el partido al llegar a las 4 Advertencias de LAG en la sala, se suspendera el juego durante 2 Minutos hasta calmar el LAG de la sala o arreglar algun problema." },
+            { "letra": "h", "texto": "Pausas de Juego: Si un jugador falta el respeto al Owner o a un Staff durante una Revision de VAR, Una Pausa por LAG, o lo que sea se debera advertirle, si consiste se debera expulsarlo del partido y se debera meter a un nuevo jugador al equipo que fue expulsado." },
+            { "letra": "i", "texto": "Cada equipo debera de tener un Capitan para manejar los equipos, podra pedir cambios pero respetando la Regla 1.C." }
         ]
     },
     {
         "titulo": "4) PROTOCOLO DE HOMENAJE",
         "items": [
-            {
-                "letra": "a",
-                "texto": "Se debera guardar silencio absoluto por un Minuto para homenajear a la victima/victimas."
-            },
-            {
-                "letra": "b",
-                "texto": "Cualquier jugador que falte el respeto debera ser investigado, la sancion puede ser grave segun el grado."
-            },
-            {
-                "letra": "c",
-                "texto": "Los jugadores deberan hacer un circulo o quedarse en la posicion original donde estaban al inicio del homenaje (En Fila)."
-            },
-            {
-                "letra": "d",
-                "texto": "Los Jugadores no podran hablar en el homenaje, quien hable sera sancionado levemente pero con advertencia."
-            },
-            {
-                "letra": "e",
-                "texto": "Se colocara en el stream una placa conmemorativa para el fallecido."
-            },
-            {
-                "letra": "f",
-                "texto": "Si un jugador sufre una perdida familiar o quiere homenajear a su pais si sufre un desastre, podra hablar con el staff/owner para ver si se podra hacer un homenaje, nunca dudes con el staff, siempre estaremos contigo."
-            }
-        ]
-    },
-    {
-        "titulo": "5)  BIG X3",
-        "items": [
-            {
-                "letra": "a",
-                "texto": "Los Partidos en Big duraran 10 Minutos repartidos por dos tiempos de 5 Minutos"
-            },
-            {
-                "letra": "b",
-                "texto": "Previo a un partido habra seleccion de capitanes, donde cada capitan elegira a sus 2 Jugadores para su equipo, el puede administrar los cambios"
-            },
-            {
-                "letra": "c",
-                "texto": "Si el empate persiste hay GOL DE ORO, Maximo 20 Minutos si no hay penales"
-            }
+            { "letra": "a", "texto": "Se debera guardar silencio absoluto por un Minuto para homenajear a la victima/victimas." },
+            { "letra": "b", "texto": "Cualquier jugador que falte el respeto debera ser investigado, la sancion puede ser grave segun el grado." },
+            { "letra": "c", "texto": "Los jugadores deberan hacer un circulo o quedarse en la posicion original donde estaban al inicio del homenaje (En Fila)." },
+            { "letra": "d", "texto": "Los Jugadores no podran hablar en el homenaje, quien hable sera sancionado levemente pero con advertencia." },
+            { "letra": "e", "texto": "Se colocara en el stream una placa conmemorativa para el fallecido." },
+            { "letra": "f", "texto": "Si un jugador sufre una perdida familiar o quiere homenajear a su pais si sufre un desastre, podra hablar con el staff/owner para ver si se podra hacer un homenaje, nunca dudes con el staff, siempre estaremos contigo." }
         ]
     }
 ]/*REGLAS_FIN*/;
 
-        const NOTICIAS = /*NOTICIAS_INICIO*/[
-    {
-        "id": "1797384695",
-        "titulo": "¡BRASIL Y PERU HICIERON TABLAS EN UN PAR-TI-DA-ZO | BRASIL 12-12 PERU!",
-        "descripcion": "Brasil y Peru se enfrentaban en una noche epica..\n\nBrasil Abria el Marcador al Inicio 1-0\n\nPero Peru Remonto\n\nBrasil Empato\n\nY de ahi Empezo el partido\n\nCOLAPA HIZO 2 GOLAZOS Y BOBIAS HIZO ASISTENCIAS EPICAS\n\nSobre el final hubo contras de Peru pero no sirvieron y el Partido ACABO 12-12",
-        "fecha": "15/12/2026",
-        "imagen": "noticias/1797384695.webp"
-    },
-    {
-        "id": "1797375932",
-        "titulo": "QUIENES FORMARON EN EL ULTIMO BRASIL - PERU",
-        "descripcion": "Hubo una Serie de 6 Jugadores En el Equipo de Peru tras su noche consagradora del Mundial Brasil 2025 el 20 de Diciembre\n\nPERU FORMABA CON:\n\nNNAHH\nCOLAPA\nDIVER.Z\nSAFE\nJUANML22\nEL30\n\nBRASIL FORMABA CON\n\nCHIRO\nCASADO\nENZITOTZZZ\nGIANN\nMBAPPE\nPICHUCARP",
-        "fecha": "15/12/2026",
-        "imagen": "noticias/1797375932.webp"
-    },
-    {
-        "id": "1797349219",
-        "titulo": "A QUE HORA ES LA \"REVANCHA\" ENTRE BRASIL Y PERU",
-        "descripcion": "Hoy Martes 15 de Diciembre Brasil y Peru se Enfrentaran en un Amistoso, Muchos lo llamaran \"La Revancha\" de Brasil ya que en 5 Dias se Cumple 1 Año del Mundial de Peru que le gano a Brasil en su Propio Estadio\n\n¿A QUE HORA SE JUEGA?\n\nSe juega a las 22.00 ARG\n\n\n🇺🇾 Uruguay\t22:00\n🇨🇱 Chile (\t22:00\n🇵🇾 Paraguay\t22:00\n🇧🇷 Brasil (Brasilia y São Paulo)\t22:00\n🇧🇴 Bolivia\t21:00\n🇻🇪 Venezuela\t21:00\n🇬🇾 Guyana\t21:00\n🇵🇪 Perú\t20:00\n🇨🇴 Colombia\t20:00\n🇪🇨 Ecuador\t20:00\n🇵🇦 Panamá\t20:00\n🇨🇺 Cuba\t20:00\n🇭🇹 Haití\t20:00\n🇲🇽 México (Ciudad de México)\t19:00\n🇨🇷 Costa Rica\t19:00\n🇬🇹 Guatemala\t19:00\n🇭🇳 Honduras\t19:00\n🇸🇻 El Salvador\t19:00\n🇳🇮 Nicaragua\t19:00\n🇩🇴 República Dominicana\t21:00\n🇵🇷 Puerto Rico\t21:00",
-        "fecha": "15/12/2026",
-        "imagen": "noticias/1797349219.jpg"
-    }
-]/*NOTICIAS_FIN*/;
+        const NOTICIAS = /*NOTICIAS_INICIO*/[]/*NOTICIAS_FIN*/;
 
         function renderizarPartidos() {
             const container = document.getElementById('contenedor-partidos');
